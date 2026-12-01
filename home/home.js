@@ -13,7 +13,8 @@
 import { getIndex } from '../shell/api.js';
 import { t, pick, dishes, getLang } from '../shell/i18n.js';
 import { el, fill, showLoading, setLede, setTitle } from '../shell/ui.js';
-import { hrefAll, hrefButton, hrefCook } from '../shell/router.js';
+import { hrefAll, hrefButton, hrefCook, hrefTips } from '../shell/router.js';
+import { tipCount } from '../shell/tips.js';
 import { icon } from './icons.js';
 
 /** How many cooks stay visible before もっと見る. Everything past this is a single. */
@@ -120,6 +121,11 @@ export async function mount(el_, params) {
   fill(el_,
     el('a', { class: 'home-all', href: hrefAll() },
       t('ぜんぶ見る', 'See everything') + '　' + dishes(idx.count)),
+    // 案A from the tips mockup, chosen by Chris 2026-12-01: quieter than ぜんぶ見る
+    // and directly under it, so it is seen without scrolling. Absent with no tips.
+    tipCount(idx) ? el('a', { class: 'home-tips', href: hrefTips() },
+      t('料理のコツ　', 'Cooking tips  '),
+      el('i', { text: t(tipCount(idx) + '件', String(tipCount(idx))) })) : null,
     el('nav', { class: 'home-grid', 'aria-label': t('食材', 'Ingredients') },
       buttons.map(buttonCell)),
     cookRow(cooks)

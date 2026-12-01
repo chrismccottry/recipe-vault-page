@@ -268,3 +268,19 @@ body[data-screen="recipe"] .shell-screen-title { color: var(--accent); }
 
 /* The last step should not sit against the bottom of the scroll. */
 .recipe-steps .recipe-step:last-child { margin-bottom: 28px; }
+
+/* ---------- tips at the end (案B, Chris 2026-12-01) ---------- */
+/* The list is styled in shell/shell.css; this is only the link to the rest. */
+.recipe-tips-more {
+  display: block;
+  width: max-content;
+  margin: 8px auto 28px;
+  padding: 6px 4px;
+  font-size: var(--size-small);
+  color: var(--accent);
+  cursor: pointer;
+  transition: transform var(--quick) var(--ease), opacity var(--quick) ease;
+}
+.recipe-tips-more:hover { transform: translateX(2px); }
+.recipe-tips-more:active { opacity: .7; }
+.recipe-tips-more:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: 2px; }

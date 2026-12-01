@@ -153,3 +153,24 @@
 }
 .home-more:hover { color: var(--accent); }
 .home-more:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: 2px; }
+
+/* ---------- the tips pill (案A, Chris 2026-12-01) ---------- */
+/* Under ぜんぶ見る and quieter than it: a hairline border, smaller type. */
+.home-tips {
+  display: block;
+  margin: 0 auto 6px;
+  width: calc(100% - var(--gutter) * 2);
+  padding: 11px;
+  text-align: center;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: var(--size-small);
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: transform var(--quick) var(--ease);
+}
+.home-tips i { font-style: normal; font-size: var(--size-fine); color: var(--mute); }
+.home-tips:hover { border-color: var(--ink); transform: translateY(-1px); }
+.home-tips:active { transform: translateY(0) scale(.99); }
+.home-tips:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: 3px; }

@@ -17,11 +17,12 @@
  *     recognises the dish. So: no crop, no mask, no overlay, no forced ratio.
  */
 
-import { getRecipe, indexRow, addDish, errorText, isBenign } from '../shell/api.js';
+import { getRecipe, indexRow, getIndex, addDish, errorText, isBenign } from '../shell/api.js';
 import { t, pair, pick, bilingual, minutes, getLang } from '../shell/i18n.js';
 import { el, fill, showLoading, backLink, screenTitle, setLede, setTitle }
   from '../shell/ui.js';
-import { hrefButton, hrefHome } from '../shell/router.js';
+import { hrefButton, hrefHome, hrefTips } from '../shell/router.js';
+import { topicsFor, topicTitle, tipList } from '../shell/tips.js';
 
 /* Guards against a reply landing after the router has moved to another screen. */
 let token = 0;
@@ -44,13 +45,15 @@ export async function mount(outlet, params) {
   // carries its own way out, so catching here would only stack a second exit on
   // top of the shell's. getRecipe is memoised in api.js as of the same commit,
   // which is what makes a language switch cost no network.
-  const [recipe, row] = await Promise.all([getRecipe(slug), indexRow(slug)]);
+  // getIndex() is memoised and indexRow() loads it anyway, so the tips that
+  // ride in it cost nothing extra here.
+  const [recipe, row, idx] = await Promise.all([getRecipe(slug), indexRow(slug), getIndex()]);
   if (mine !== token) return;
 
-  draw(outlet, slug, recipe, row);
+  draw(outlet, slug, recipe, row, idx);
 }
 
-function draw(outlet, slug, recipe, row) {
+function draw(outlet, slug, recipe, row, idx) {
   const title = row ? pick(row, 'title') : slug;
   const cook = (row && row.cook) || '';
   const servings = (row && row.servings) || '';
@@ -124,7 +127,26 @@ function draw(outlet, slug, recipe, row) {
     ));
   }
 
+  /* ---- tips for this dish's tags: 案B, chosen by Chris 2026-12-01 ---- */
+  parts.push(...tipsSection(idx, row));
+
   fill(outlet, parts);
+}
+
+/** The first three tips of each topic matching a page tag, then a link to the rest. */
+const TIPS_SHOWN = 3;
+function tipsSection(idx, row) {
+  const out = [];
+  for (const topic of topicsFor(idx, row && row.page_tags)) {
+    const rest = topic.items.length - TIPS_SHOWN;
+    out.push(sectionPill(topicTitle(topic)), tipList(idx, topic.items.slice(0, TIPS_SHOWN)));
+    if (rest > 0) {
+      out.push(el('a', { class: 'recipe-tips-more', href: hrefTips() },
+        t('ほかのコツも見る（あと' + rest + '件）', 'See ' + rest + ' more tip' + (rest === 1 ? '' : 's')),
+        el('span', { 'aria-hidden': 'true', text: ' →' })));
+    }
+  }
+  return out;
 }
 
 /* ---------- pieces ---------- */

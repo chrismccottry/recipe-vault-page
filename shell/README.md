@@ -37,11 +37,12 @@ export function unmount() { … }                 // optional, for timers/listen
 | `#/c/<cook>` | button | `{ button: null, cook: 'コウケンテツ' }` |
 | `#/r/<slug>` | recipe | `{ slug: 'carrot-salad-koh' }` |
 | `#/list` | list | `{}` |
+| `#/tips` | tips | `{}` |
 
 Never hand-write a hash. Use the builders, which handle encoding:
 
 ```js
-import { hrefHome, hrefAll, hrefButton, hrefCook, hrefRecipe, hrefList, go } from '../shell/router.js';
+import { hrefHome, hrefAll, hrefButton, hrefCook, hrefRecipe, hrefList, hrefTips, go } from '../shell/router.js';
 el('a', { href: hrefButton('鶏肉') }, '鶏肉');   // #/b/%E9%B6%8F%E8%82%89
 go(hrefRecipe(slug));                            // navigate in code
 ```
@@ -57,7 +58,7 @@ import { getIndex, getRecipe, indexRow, getList, addToList, addDish } from '../s
 
 | Call | Returns |
 |---|---|
-| `getIndex()` | the whole of `page-index.json`: `{ generated, count, buttons[], cooks[], recipes[] }`. Memoised, so every screen shares one round trip |
+| `getIndex()` | the whole of `page-index.json`: `{ generated, count, buttons[], cooks[], recipes[], tips[] }`. Memoised, so every screen shares one round trip. `tips` (added 2026-12-01, from the vault's `tips.md`) is `[{ topic, topic_en, items: [{ ja, en, source }] }]`; a `topic` equal to a page tag also belongs at the bottom of every recipe with that tag |
 | `indexRow(slug)` | one recipe's index row: both titles, cook, button, page_tags, time_minutes, servings, thumb, captured |
 | `getRecipe(slug)` | ingredients and steps, flattened: `{ slug, generated, ingredients[], steps[], source, video_id, protein_est, calories_est }` |
 | `getList()` | the shared shopping list, today a flat array of strings |
@@ -208,3 +209,4 @@ does not refetch. Found by the session building the list screen, 2026-09-21.
 | `ui.js` | shared presentation |
 | `main.js` | boot: language, LIFF, deep link, router |
 | `dev.js` | localhost-only preview fixtures |
+| `tips.js` | the tip list shared by the tips screen and the end of a recipe (added 2026-12-01): `tipCount`, `topicsFor`, `topicTitle`, `tipsLabel`, `tipList`. Its styles are the `tips` block in `shell.css` |

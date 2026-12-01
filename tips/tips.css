@@ -1,0 +1,20 @@
+/*
+ * Tips screen. The list itself is shared and styled in shell/shell.css; this file
+ * holds only the topic heading, which matches the recipe screen's section pill
+ * (.recipe-sect) so a topic reads the same here as at the end of a recipe.
+ * Colours come from tokens.css; there are no hex values in this file.
+ */
+.tips-topic {
+  display: block;
+  width: calc(100% - var(--gutter) * 2);
+  margin: 22px auto 4px;
+  padding: 11px;
+  font-family: var(--face-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-align: center;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+}

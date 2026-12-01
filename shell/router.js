@@ -8,6 +8,7 @@
  *   #/c/<cook>    one cook
  *   #/r/<slug>    one recipe
  *   #/list        the shared shopping list
+ *   #/tips        cooking tips (コツ), grouped by topic
  *
  * Screens are loaded on demand. A screen whose directory does not exist yet
  * shows 準備中 instead of breaking the app, which is what lets three agents
@@ -22,7 +23,8 @@ const ROUTES = [
   { pattern: /^\/b\/(.+)$/,           screen: 'button', params: (m) => ({ button: safeDecode(m[1]), cook: null }) },
   { pattern: /^\/c\/(.+)$/,           screen: 'button', params: (m) => ({ button: null, cook: safeDecode(m[1]) }) },
   { pattern: /^\/r\/([A-Za-z0-9-]{1,120})$/, screen: 'recipe', params: (m) => ({ slug: m[1] }) },
-  { pattern: /^\/list$/,              screen: 'list',   params: ()  => ({}) }
+  { pattern: /^\/list$/,              screen: 'list',   params: ()  => ({}) },
+  { pattern: /^\/tips$/,              screen: 'tips',   params: ()  => ({}) }
 ];
 
 function safeDecode(s) {
@@ -37,6 +39,7 @@ export const hrefButton = (name) => '#/b/' + encodeURIComponent(name);
 export const hrefCook   = (name) => '#/c/' + encodeURIComponent(name);
 export const hrefRecipe = (slug) => '#/r/' + slug;
 export const hrefList   = ()     => '#/list';
+export const hrefTips   = ()     => '#/tips';
 
 /** Change screen. Same as setting location.hash, but says what it means. */
 export function go(path) {

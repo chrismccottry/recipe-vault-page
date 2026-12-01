@@ -203,3 +203,21 @@ a { color: inherit; text-decoration: none; }
 }
 
 .shell-error-back { margin: 10px 0 0; }
+
+/* ---------- tips (コツ) ---------- */
+
+/*
+ * A tip list, shared by the tips screen and the end of a recipe (shell/tips.js).
+ * Left-aligned, unlike the centred steps: a tip is a sentence or two of advice to
+ * read, not a numbered instruction to find. Layout chosen by Chris 2026-12-01
+ * from page/design/tips-mockup.html.
+ */
+.tips-list { list-style: none; margin: 0 var(--gutter); padding: 0; }
+.tip { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.tip:last-child { border-bottom: 0; }
+.tip-text { margin: 0; font-size: 13.5px; line-height: 1.9; }
+.tip-src { margin: 4px 0 0; font-size: var(--size-fine); line-height: 1.6; color: var(--mute); }
+.tip-src a { padding: 8px 0; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; cursor: pointer; transition: opacity var(--quick) ease; }
+.tip-src a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.tip-src a:active { opacity: .8; }
+.tip-src a:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: 2px; }
