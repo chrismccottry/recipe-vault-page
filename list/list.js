@@ -135,6 +135,7 @@ function render() {
     sectionPill(t('買うもの', 'To buy')),
     progressLine(),
     rowSection(),
+    shareLink(),
     seasoningSection(),
     addBox(),
     status
@@ -249,6 +250,76 @@ function rowItem(row) {
       onclick: () => act(() => removeRow(row.id), '')
     }, '×')
   );
+}
+
+/* ---------- LINEで送る ---------- */
+
+/*
+ * Send what is left to buy as a LINE message, to anyone she picks: whoever is
+ * doing the shop, a group, or her own Keep Memo. Chris's interview of 2026-12-01
+ * (AI OS brainstorms/2026-12-01-recipe-vault-share-list.md) settled four things:
+ *   - a copy goes out as a message; who can open this page does not change;
+ *   - unticked rows only, names only, plus one line naming the dishes;
+ *   - LINE's own share link, so nothing is switched on in the LINE console;
+ *   - always Japanese, whatever language the page is in, because the names are
+ *     the cards' Japanese and that is what the shop's shelf labels say.
+ *
+ * Shown only inside the LINE app. LINE says the share link "isn't supported in
+ * LINE for PC (macOS, Windows)", and a laptop browser checked on 2026-12-01 was
+ * sent to LINE's home page instead of a share screen. liff.isInClient() is true
+ * only in the LIFF browser (the page opened through liff.line.me, which is how
+ * the bot's buttons open it), and LINE documents it as callable before init.
+ *
+ * Nothing here touches the server or a user id: the message is built from the
+ * list this screen already holds.
+ */
+function shareLink() {
+  const text = shareText(list);
+  if (!text || !inLineApp()) return null;
+  return el('p', { class: 'list-share-wrap' },
+    el('a', {
+      class: 'list-share',
+      href: 'https://line.me/R/share?text=' + encodeURIComponent(text)
+    }, t('LINEで送る', 'Send in LINE'))
+  );
+}
+
+function inLineApp() {
+  try {
+    return !!(window.liff && typeof window.liff.isInClient === 'function' && window.liff.isInClient());
+  } catch (e) {
+    return false;
+  }
+}
+
+/*
+ * The message, always in Japanese. Returns '' when nothing is left to buy, which
+ * hides the button. One row per ingredient per dish is how the server stores the
+ * list, so the same name can appear twice (玉ねぎ for two dishes); with the dish
+ * names left off, a repeated line would read as a mistake, so each name goes in
+ * once, in the list's own order.
+ */
+export function shareText(data) {
+  const rows = (data && data.rows) || [];
+  const dishes = (data && data.dishes) || [];
+  const seen = new Set();
+  const names = [];
+  for (const r of rows) {
+    if (r.checked === true) continue;
+    const name = String(r.ja || r.en || '').trim();
+    if (!name || seen.has(name)) continue;
+    seen.add(name);
+    names.push(name);
+  }
+  if (!names.length) return '';
+
+  const lines = ['買い物リスト'];
+  // Japanese titles only: a slug is English and would break "always Japanese".
+  // Two recipes can share a title, so each title goes in once.
+  const titles = [...new Set(dishes.map(d => String(d.title_ja || '').trim()).filter(Boolean))];
+  if (titles.length) lines.push('今回の献立：' + titles.join('、'));
+  for (const n of names) lines.push('・' + n);
+  return lines.join('\n');
 }
 
 /* ---------- 調味料 ---------- */

@@ -278,6 +278,34 @@
 
 .list-plus { flex: 0 0 auto; color: var(--accent); }
 
+/* ---------- LINEで送る ---------- */
+
+/* Outlined, so it sits below the filled 追加 button in weight: sending the list
+   is occasional, adding to it is the everyday act. */
+.list-share-wrap {
+  margin: 14px var(--gutter) 4px;
+  text-align: center;
+}
+
+.list-share {
+  display: inline-block;
+  padding: 11px 22px;
+  font-size: var(--size-body);
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  transition: transform var(--quick) var(--ease);
+}
+/* No opacity change on hover: accent text on white is 4.64:1 and only just
+   passes, so fading it to .85 drops it to 3.64:1. A hover can also stick on a
+   phone after the tap, so she would see the faded state coming back. */
+.list-share:hover { transform: translateY(-1px); }
+.list-share:active { transform: translateY(0) scale(.99); }
+.list-share:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: 3px; }
+
 /* ---------- the free add box ---------- */
 
 .list-add {
